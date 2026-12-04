@@ -593,7 +593,7 @@ class Component extends DCLogic {
       H('Pasos'),
       OL([{ v: 'Ingresa a tu curso del Módulo 5 en Canvas.' }, { v: 'Abre la tarea de la actividad que vas a entregar.' }, { v: 'Adjunta tu entrega en un archivo legible. Si trabajaste en papel, rotafolio o pizarrón, sube una fotografía o escaneo claro.' }, { v: 'Si el trabajo es grupal, incluye los nombres de todos los integrantes en el documento.' }, { v: 'Confirma que el archivo abre correctamente y envía.' }]),
       H('Qué se entrega en cada actividad'),
-      TB(['Actividad', 'Entregable en Canvas', 'Modalidad', 'IA'], cases.map(c => ['Caso ' + c.n + ' · ' + c.title, c.cv.join('; ') + '.', c.mod.replace('.', ''), c.tag]), '760px'),
+      TB(['Actividad', 'Entregable en Canvas', 'Modalidad', 'IA'], [...cases.map(c => ['Caso ' + c.n + ' · ' + c.title, c.cv.join('; ') + '.', c.mod.replace('.', ''), c.tag]), ['Actividad final · Diagnóstico y Optimización de Flujos de Información', 'Reporte analítico o presentación con 5 secciones (mapeo, fallas, canales, plan digital y plan de comunicación).', 'Individual', 'Con IA']], '760px'),
       CO('canvas', 'Fecha', 'Caso 5: lunes 2 de diciembre de 2026 (simulado). Para las demás actividades, revisa la fecha de cierre en la tarea de Canvas.')
     ] };
     pages.glosario = { eyebrow: 'Anexo 1 · Referencia conceptual', title: 'Glosario de términos del Módulo 5', sub: 'Los 20 términos clave son la base conceptual de todos los casos de estudio. Cada actividad aplica estos términos en contextos organizacionales reales.', blocks: [
@@ -608,6 +608,76 @@ class Component extends DCLogic {
       H('Indicadores globales del módulo'),
       TB(['Indicador organizacional', 'Valor octubre 2026', 'Meta'], [['Ventas totales organización', '$2,364,620 MXN', 'N/D'], ['Total colaboradores', '80 personas', 'N/D'], ['Promedio 360° organizacional', '3.94 / 5.0', '4.0 / 5.0'], ['Competencia COM (Comunicación)', '3.99 / 5.0', '4.0 / 5.0'], ['eNPS organizacional', '72.4', '≥75'], ['Tasa de asistencia efectiva', '94.3%', '>95%'], ['Canal presencial (% ventas)', '60.5%', 'N/D'], ['Canal digital / e-commerce', '19.2%', 'N/D'], ['Canal B2B institucional', '20.3%', 'N/D'], ['Colaboradores “En Desarrollo”', '31 (38.8%)', '< 30%']], '560px')
     ] };
+
+    pages['actividad-final'] = {
+      eyebrow: 'Actividad final · Módulo 5',
+      tag: 'Microcredencial: Fundamentos',
+      tagIa: true,
+      title: 'Diagnóstico y Optimización de Flujos de Información',
+      sub: 'Este es el entregable oficial del Módulo 5, y el cierre de la certificación: un reporte analítico sobre fallas en los canales de comunicación de tu equipo y un plan de organización informativa digital. Al completarlo y aprobarlo, obtienes la microcredencial del módulo.',
+      showCanvasBar: true,
+      blocks: [
+        CO('obj', 'Objetivo de la actividad', 'Diagnosticar el flujo de información de un proceso real de tu equipo, identificar sus fallas y proponer un plan de organización informativa apoyado en tecnología, incluida la IA.'),
+        FA([
+          ['Formato de entrega', 'Documento de 2 a 4 páginas, o presentación de 6 a 10 diapositivas.'],
+          ['Modalidad', 'Actividad individual: cada alumno entrega su propio diagnóstico. Debe cubrir las cinco secciones obligatorias.'],
+          ['Microcredencial que obtienes', 'Gestión de la Información Corporativa y Comunicación Estratégica (nivel Fundamentos). Se otorga al entregar y aprobar esta actividad: categoriza los flujos de interacción interna de datos y canales directivos de un equipo de trabajo para diagnosticar cuellos de botella comunicacionales de forma estratégica.'],
+          ['Antes de empezar', 'Elige un proceso real de tu equipo que dependa de compartir información (un reporte, una aprobación, una entrega). Trabajar sobre un proceso real hará tu diagnóstico más específico y útil de aplicar de inmediato.']
+        ]),
+        H('Estructura del entregable — Las 5 secciones obligatorias'),
+        Pp('Desarrolla tu documento o presentación siguiendo este orden. Cada sección corresponde a uno o más temas del módulo.'),
+        OL([
+          { v: 'Mapeo del flujo de información — Describe el proceso elegido y de dónde viene la información hasta dónde debe llegar.', subs: ['Pregunta guía: ¿por qué manos y canales pasa esta información antes de usarse?'] },
+          { v: 'Diagnóstico de fallas — Identifica un cuello de botella comunicacional y evalúa si la fuente de información usada es confiable.', subs: ['Pregunta guía: ¿dónde se retrasa, se pierde o se duplica la información?'] },
+          { v: 'Análisis de canales — Revisa si los canales usados (descendente, ascendente, horizontal) son adecuados para el tipo de mensaje.', subs: ['Pregunta guía: ¿se usa el canal correcto según la urgencia e importancia del mensaje?'] },
+          { v: 'Plan de organización informativa digital — Propón una mejora concreta: fuente única, repositorio, dashboard o automatización con apoyo de IA.', subs: ['Pregunta guía: ¿qué herramienta o cambio resolvería directamente la falla identificada?'] },
+          { v: 'Plan de comunicación de la mejora — Redacta el mensaje clave con el que anunciarías esta mejora a tu equipo.', subs: ['Pregunta guía: ¿cómo explicarías el "por qué" de este cambio en pocas líneas?'] }
+        ]),
+        H('Cómo desarrollarlo — Paso a paso para construir tu diagnóstico'),
+        Pp('Sigue este orden de trabajo; te ayudará a llegar a cada sección con la información que necesitas, en lugar de escribir todo de un tirón.'),
+        OL([
+          { v: 'Elige un proceso real de tu equipo que dependa de compartir información entre personas o áreas.' },
+          { v: 'Mapea de dónde viene la información y a dónde debería llegar dentro de ese proceso.' },
+          { v: 'Identifica un cuello de botella comunicacional real dentro de ese flujo.' },
+          { v: 'Evalúa si la fuente de información que se usa hoy es confiable, o si existen versiones distintas del mismo dato.' },
+          { v: 'Revisa qué canal se usa para comunicar ese proceso y si es el más adecuado según su urgencia e importancia.' },
+          { v: 'Propón una mejora concreta: una fuente única, un repositorio, un dashboard o una automatización con IA.' },
+          { v: 'Redacta el mensaje clave con el que comunicarías esta mejora a tu equipo.' },
+          { v: 'Revisa tu documento completo contra la rúbrica de evaluación antes de entregarlo.' }
+        ]),
+        CO('nota', 'Tip rápido', 'Antes de proponer una herramienta nueva, revisa si el problema es realmente de tecnología o de canal y proceso de comunicación.'),
+        H('Rúbrica de evaluación'),
+        Pp('Esta actividad se evalúa con base en cuatro criterios de igual peso, alineados a las cinco secciones del entregable. Úsala como guía antes de entregar tu trabajo.'),
+        TB(['Criterio', 'Peso', 'Qué se evalúa'], [
+          ['1. Mapeo del flujo de información', '25%', 'El recorrido actual de la información está descrito con claridad, desde su origen hasta su destino.'],
+          ['2. Diagnóstico de fallas', '25%', 'Se señala con precisión un cuello de botella real y se evalúa con criterio la confiabilidad de la fuente usada.'],
+          ['3. Análisis de canales', '25%', 'Se identifica si el canal usado es adecuado según la urgencia e importancia del mensaje, con argumentos claros.'],
+          ['4. Plan de mejora y comunicación', '25%', 'La mejora propuesta es concreta y viable, y el mensaje para comunicarla es claro y explica el "por qué".']
+        ], '560px'),
+        H4('Escala de valoración'),
+        TB(['Nivel', 'Rango', 'Descripción'], [
+          ['Excelente', '90–100%', 'El punto se desarrolla con claridad, detalle y coherencia total con el módulo.'],
+          ['Bueno', '75–89%', 'El punto está presente y es correcto, aunque con detalle limitado.'],
+          ['Suficiente', '60–74%', 'El punto se menciona, pero de forma superficial o poco desarrollada.'],
+          ['Insuficiente', 'Menos de 60%', 'El punto no se presenta o no corresponde a lo solicitado.']
+        ], '560px'),
+        CV('Sube tu Actividad Final a Canvas', 'Actividad individual. Tu entrega se realiza en Canvas, en la tarea correspondiente al cierre del Módulo 5.', [
+          { v: 'Documento de 2 a 4 páginas o presentación de 6 a 10 diapositivas' },
+          { v: 'Las 5 secciones obligatorias completas en orden' },
+          { v: 'Revisión previa contra los 4 criterios de la rúbrica (25% cada uno)' }
+        ], 'Al completar y aprobar esta actividad obtienes la microcredencial: Gestión de la Información Corporativa y Comunicación Estratégica (nivel Fundamentos).'),
+        { t: 'check', key: 'af', items: [
+          'Elegí un proceso real de mi equipo que depende de compartir información',
+          'Mapeé el origen, el recorrido y el destino de la información',
+          'Identifiqué un cuello de botella real y evalué la confiabilidad de la fuente',
+          'Analicé si el canal usado (descendente, ascendente u horizontal) es adecuado',
+          'Propuse una mejora concreta (fuente única, repositorio, dashboard o automatización con IA)',
+          'Redacté el mensaje clave explicando el "por qué" de la mejora',
+          'Mi entregable tiene de 2 a 4 páginas o de 6 a 10 diapositivas',
+          'Revisé todo el documento contra la rúbrica de evaluación'
+        ] }
+      ]
+    };
 
     const secs = [['narrativa', 'Narrativa'], ['actividad', 'Actividad'], ['evaluacion', 'Evaluación y entrega']];
     cases.forEach(c => {
@@ -631,7 +701,7 @@ class Component extends DCLogic {
       secs.forEach(s => { pages['c' + c.n + '-' + s[0]].secLabel = s[1]; });
     });
 
-    const order = ['home', 'intro', ...cases.flatMap(c => secs.map(s => 'c' + c.n + '-' + s[0])), 'canvas', 'glosario', 'perfil'];
+    const order = ['home', 'intro', ...cases.flatMap(c => secs.map(s => 'c' + c.n + '-' + s[0])), 'actividad-final', 'canvas', 'glosario', 'perfil'];
     this._d = { cases, pages, secs, order };
     return this._d;
   }
@@ -657,6 +727,8 @@ class Component extends DCLogic {
         chipBg: curCase === c.n ? ORANGE : 'var(--gray-200)', chipFg: BLK,
         subs: secs.map(s => ({ label: s[1], href: '#c' + c.n + '-' + s[0], fw: curCase === c.n && curSec === s[0] ? 800 : 600, bg: curCase === c.n && curSec === s[0] ? 'var(--orange-100)' : 'transparent', fg: curCase === c.n && curSec === s[0] ? 'var(--orange-700)' : BLK }))
       })),
+      { isLabel: true, label: 'Cierre del módulo' },
+      link('Actividad final y rúbrica', '#actividad-final', 'actividad-final'),
       { isLabel: true, label: 'Entrega' },
       link('Cómo entregar en Canvas', '#canvas', 'canvas'),
       { isLabel: true, label: 'Anexos' },
@@ -686,7 +758,7 @@ class Component extends DCLogic {
       return o;
     });
     // canvas callout page-header tag styles
-    const page = { ...pg, hasSub: !!pg.sub, hasTag: !!pg.tag, tagBg: pg.tagIa ? ORANGE : '#fff', tagFg: BLK, hasTabs: !!m, tabs, hasAppBtn: curCase === 3 && curSec === 'actividad', appHref: 'https://alejandrokantun81.github.io/fair-play-digital-arbol-decision/', showCanvasBar: !!pg.showCanvasBar, canvasHref: '#c' + curCase + '-evaluacion' };
+    const page = { ...pg, hasSub: !!pg.sub, hasTag: !!pg.tag, tagBg: pg.tagIa ? ORANGE : '#fff', tagFg: BLK, hasTabs: !!m, tabs, hasAppBtn: curCase === 3 && curSec === 'actividad', appHref: 'https://alejandrokantun81.github.io/fair-play-digital-arbol-decision/', showCanvasBar: !!pg.showCanvasBar, canvasHref: curCase ? '#c' + curCase + '-evaluacion' : '#canvas' };
 
     const idx = order.indexOf(key);
     const lab = k => { const p = pages[k]; if (!p) return ''; return p.caseN ? 'Caso ' + p.caseN + ' · ' + p.secLabel : p.title; };
